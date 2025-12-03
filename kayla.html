@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panganku - Bahan Pangan Berkualitas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+    <!-- Header & Navbar -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h1>Pangan<span>ku</span></h1>
+                </div>
+                
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#beranda" class="active">Beranda</a></li>
+                    <li><a href="#produk">Produk</a></li>
+                    <li><a href="#keranjang" id="nav-keranjang">Keranjang</a></li>
+                    <li><a href="#history" id="nav-history">History</a></li>
+                    <li><a href="#tentang">Tentang Kami</a></li>
+                </ul>
+                
+                <div class="nav-icons">
+                    <div class="cart-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section id="beranda" class="hero">
+            <h2>Selamat Datang di Panganku</h2>
+            <p>Temukan bahan pangan berkualitas dengan harga terbaik. Diskon hingga 30% untuk pembelian pertama Anda!</p>
+            <a href="#produk" class="btn">Belanja Sekarang</a>
+        </section>
+
+        <!-- Featured Products -->
+        <section id="produk">
+            <h2 class="section-title">Produk Unggulan</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Produk akan diisi dengan JavaScript -->
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <h2 class="section-title">Testimoni Pelanggan</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Bahan pangan yang segar dan berkualitas. Pengiriman cepat dan harga terjangkau. Recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SD</div>
+                        <div>
+                            <div class="author-name">Sari Dewi</div>
+                            <div class="author-role">Ibu Rumah Tangga</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Panganku menjadi pilihan utama saya untuk berbelanja kebutuhan dapur. Produk selalu segar dan layanan memuaskan."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AR</div>
+                        <div>
+                            <div class="author-name">Ahmad Rizki</div>
+                            <div class="author-role">Chef Restoran</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Diskon yang diberikan sangat membantu. Kualitas produk tidak pernah mengecewakan. Terima kasih Panganku!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LM</div>
+                        <div>
+                            <div class="author-name">Linda Maharani</div>
+                            <div class="author-role">Pelanggan Setia</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" style="display: none;">
+            <h2 class="section-title">Riwayat Pembelian</h2>
+            <div class="history-container" id="history-container">
+                <!-- History akan diisi dengan JavaScript -->
+                <p id="empty-history">Belum ada riwayat pembelian. Silakan lakukan pembelian terlebih dahulu.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <span class="close-modal" id="close-cart">&times;</span>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Items akan diisi dengan JavaScript -->
+                <p id="empty-cart">Keranjang belanja Anda masih kosong.</p>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">Rp 0</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn" id="continue-shopping">Lanjut Belanja</button>
+                <button class="btn btn-primary" id="checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Pembayaran</h3>
+                <span class="close-modal" id="close-payment">&times;</span>
+            </div>
+            <p>Silakan pilih metode pembayaran:</p>
+            <div class="payment-methods">
+                <div class="payment-method" data-method="qris">
+                    <div class="payment-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="payment-name">QRIS</div>
+                </div>
+                <div class="payment-method" data-method="mandiri">
+                    <div class="payment-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="payment-name">Mandiri</div>
+                </div>
+                <div class="payment-method" data-method="bca">
+                    <div class="payment-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="payment-name">BCA</div>
+                </div>
+                <div class="payment-method" data-method="bni">
+                    <div class="payment-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="payment-name">BNI</div>
+                </div>
+            </div>
+            
+            <div class="payment-details" id="payment-details">
+                <!-- Detail pembayaran akan diisi dengan JavaScript -->
+            </div>
+            
+            <div class="cart-actions">
+                <button class="btn" id="back-to-cart">Kembali ke Keranjang</button>
+                <button class="btn btn-primary" id="complete-payment">Selesaikan Pembayaran</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Panganku</h3>
+                    <p>Menyediakan bahan pangan berkualitas dengan harga terbaik. Segar, sehat, dan terjangkau untuk keluarga Indonesia.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Link Cepat</h3>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#produk">Produk</a></li>
+                        <li><a href="#keranjang">Keranjang</a></li>
+                        <li><a href="#history">Riwayat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak Kami</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Pangan Sehat No. 123, Jakarta</p>
+                    <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> info@panganku.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Panganku. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="shop.js"></script>
+</body>
+</html>
